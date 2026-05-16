@@ -72,78 +72,85 @@ export default function SettingsPanel() {
     }
   };
 
+  const authUser = useAppSelector((s) => s.auth.user);
+  const isAdmin = authUser?.role === 'admin' || authUser?.role === 'master_admin';
+
   return (
     <div className="settings-container">
-      {/* LDR Thresholds */}
-      <div className="settings-group">
-        <h3><SlidersHorizontal size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />LDR Thresholds</h3>
-        <div className="setting-item">
-          <label>Sunny Threshold (Above = Sunny)</label>
-          <div className="setting-control">
-            <input
-              type="range"
-              min={0}
-              max={4095}
-              value={sunThreshold}
-              onChange={(e) => setSunThreshold(Number(e.target.value))}
-            />
-            <span>{sunThreshold}</span>
+      {/* LDR Thresholds — ADMIN ONLY */}
+      {isAdmin && (
+        <div className="settings-group">
+          <h3><SlidersHorizontal size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />LDR Thresholds</h3>
+          <div className="setting-item">
+            <label>Sunny Threshold (Above = Sunny)</label>
+            <div className="setting-control">
+              <input
+                type="range"
+                min={0}
+                max={4095}
+                value={sunThreshold}
+                onChange={(e) => setSunThreshold(Number(e.target.value))}
+              />
+              <span>{sunThreshold}</span>
+            </div>
           </div>
-        </div>
-        <div className="setting-item">
-          <label>Dark Threshold (Below = Dark)</label>
-          <div className="setting-control">
-            <input
-              type="range"
-              min={0}
-              max={4095}
-              value={darkThreshold}
-              onChange={(e) => setDarkThreshold(Number(e.target.value))}
-            />
-            <span>{darkThreshold}</span>
+          <div className="setting-item">
+            <label>Dark Threshold (Below = Dark)</label>
+            <div className="setting-control">
+              <input
+                type="range"
+                min={0}
+                max={4095}
+                value={darkThreshold}
+                onChange={(e) => setDarkThreshold(Number(e.target.value))}
+              />
+              <span>{darkThreshold}</span>
+            </div>
           </div>
+          <button className="save-btn" onClick={handleSaveThresholds}>
+            Save Thresholds
+          </button>
         </div>
-        <button className="save-btn" onClick={handleSaveThresholds}>
-          Save Thresholds
-        </button>
-      </div>
+      )}
 
-      {/* Day/Night Schedule */}
-      <div className="settings-group">
-        <h3><SlidersHorizontal size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />Day/Night Schedule</h3>
-        <p className="settings-desc">Define when the system considers it "Daytime" (24-hour format).</p>
-        <div className="setting-item">
-          <label>Day Start Hour (e.g., 8 for 8 AM)</label>
-          <div className="setting-control">
-            <input
-              type="number"
-              min={0}
-              max={23}
-              value={dayStart}
-              onChange={(e) => setDayStart(Number(e.target.value))}
-            />
-            <span>:00</span>
+      {/* Day/Night Schedule — ADMIN ONLY */}
+      {isAdmin && (
+        <div className="settings-group">
+          <h3><SlidersHorizontal size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />Day/Night Schedule</h3>
+          <p className="settings-desc">Define when the system considers it "Daytime" (24-hour format).</p>
+          <div className="setting-item">
+            <label>Day Start Hour (e.g., 8 for 8 AM)</label>
+            <div className="setting-control">
+              <input
+                type="number"
+                min={0}
+                max={23}
+                value={dayStart}
+                onChange={(e) => setDayStart(Number(e.target.value))}
+              />
+              <span>:00</span>
+            </div>
           </div>
-        </div>
-        <div className="setting-item">
-          <label>Day End Hour (e.g., 18 for 6 PM)</label>
-          <div className="setting-control">
-            <input
-              type="number"
-              min={0}
-              max={23}
-              value={dayEnd}
-              onChange={(e) => setDayEnd(Number(e.target.value))}
-            />
-            <span>:00</span>
+          <div className="setting-item">
+            <label>Day End Hour (e.g., 18 for 6 PM)</label>
+            <div className="setting-control">
+              <input
+                type="number"
+                min={0}
+                max={23}
+                value={dayEnd}
+                onChange={(e) => setDayEnd(Number(e.target.value))}
+              />
+              <span>:00</span>
+            </div>
           </div>
+          <button className="save-btn" onClick={handleSaveSchedule}>
+            Save Schedule
+          </button>
         </div>
-        <button className="save-btn" onClick={handleSaveSchedule}>
-          Save Schedule
-        </button>
-      </div>
+      )}
 
-      {/* Notifications */}
+      {/* Notifications — EVERYONE */}
       <div className="settings-group">
         <h3><Bell size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />Notifications</h3>
         <div className="toggle-item">
@@ -159,18 +166,20 @@ export default function SettingsPanel() {
         </div>
       </div>
 
-      {/* Data Management */}
-      <div className="settings-group">
-        <h3><Database size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />Data Management</h3>
-        <div className="button-group-settings">
-          <button className="btn-secondary" onClick={handleExport}>
-            <Download size={16} /> Export Data
-          </button>
-          <button className="btn-danger" onClick={handleReset}>
-            <Trash2 size={16} /> Reset Data
-          </button>
+      {/* Data Management — ADMIN ONLY */}
+      {isAdmin && (
+        <div className="settings-group">
+          <h3><Database size={16} style={{ marginRight: 8, verticalAlign: 'middle' }} />Data Management</h3>
+          <div className="button-group-settings">
+            <button className="btn-secondary" onClick={handleExport}>
+              <Download size={16} /> Export Data
+            </button>
+            <button className="btn-danger" onClick={handleReset}>
+              <Trash2 size={16} /> Reset Data
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

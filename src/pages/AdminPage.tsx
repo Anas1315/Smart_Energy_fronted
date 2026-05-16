@@ -12,8 +12,10 @@ interface AdminUser {
   id: number;
   username: string;
   email: string;
+  phone_number?: string;
   role: string;
   is_active: number;
+  is_verified: number;
   created_at: string;
 }
 
@@ -205,7 +207,7 @@ export default function AdminPage() {
             <thead>
               <tr>
                 <th>User</th>
-                <th>Email</th>
+                <th>Contact</th>
                 <th>Role</th>
                 <th>Status</th>
                 <th>Joined</th>
@@ -218,10 +220,20 @@ export default function AdminPage() {
                   <td>
                     <div className="user-cell">
                       {getRoleIcon(u.role)}
-                      <span>{u.username}</span>
+                      <div>
+                        <span>{u.username}</span>
+                        {u.is_verified ? (
+                          <span className="verified-small" title="Verified Account">✓</span>
+                        ) : null}
+                      </div>
                     </div>
                   </td>
-                  <td>{u.email}</td>
+                  <td>
+                    <div className="contact-cell">
+                      <span>{u.email}</span>
+                      {u.phone_number && <span className="phone-sub">{u.phone_number}</span>}
+                    </div>
+                  </td>
                   <td>{getRoleBadge(u.role)}</td>
                   <td>
                     <span className={`status-badge ${u.is_active ? 'active' : 'inactive'}`}>

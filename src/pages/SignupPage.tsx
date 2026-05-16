@@ -9,6 +9,7 @@ import { Zap, User, Mail, Lock, UserPlus } from 'lucide-react';
 export default function SignupPage() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -34,7 +35,12 @@ export default function SignupPage() {
     }
     setLoading(true);
     try {
-      const { data } = await client.post(ENDPOINTS.SIGNUP, { username, email, password });
+      const { data } = await client.post(ENDPOINTS.SIGNUP, { 
+        username, 
+        email, 
+        phone_number: phone, 
+        password 
+      });
       dispatch(setCredentials({ user: data.user, token: data.token }));
       navigate('/');
     } catch (err) {
@@ -77,6 +83,16 @@ export default function SignupPage() {
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          <div className="input-group">
+            <Mail size={18} className="input-icon" />
+            <input
+              type="tel"
+              placeholder="Phone number (for OTP)"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               required
             />
           </div>
